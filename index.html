@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Parkir Kampus</title>
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family: "Segoe UI", sans-serif;
+                background: #f0f2f5;
+                color: #1a1a1a;
+            }
+
+            header {
+                background: #1d4ed8;
+                color: white;
+                padding: 16px 24px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+            header h1 {
+                font-size: 1.1rem;
+            }
+            header p {
+                font-size: 0.8rem;
+                opacity: 0.75;
+                margin-top: 2px;
+            }
+
+            nav {
+                background: white;
+                border-bottom: 2px solid #e5e7eb;
+                display: flex;
+            }
+            .tab {
+                padding: 14px 28px;
+                border: none;
+                background: none;
+                cursor: pointer;
+                font-size: 0.9rem;
+                font-weight: 600;
+                color: #6b7280;
+                border-bottom: 3px solid transparent;
+                margin-bottom: -2px;
+            }
+            .tab.active {
+                color: #1d4ed8;
+                border-bottom-color: #1d4ed8;
+            }
+
+            main {
+                max-width: 700px;
+                margin: 32px auto;
+                padding: 0 16px;
+            }
+
+            .page {
+                display: none;
+            }
+            .page.active {
+                display: block;
+            }
+
+            /* CARD */
+            .card {
+                background: white;
+                border-radius: 12px;
+                padding: 24px;
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+                margin-bottom: 20px;
+            }
+            .card h2 {
+                font-size: 0.95rem;
+                font-weight: 700;
+                margin-bottom: 20px;
+                padding-bottom: 12px;
+                border-bottom: 1px solid #e5e7eb;
+                color: #374151;
+            }
+
+            /* FORM */
+            .field {
+                margin-bottom: 16px;
+            }
+            label {
+                display: block;
+                font-size: 0.82rem;
+                font-weight: 600;
+                color: #6b7280;
+                margin-bottom: 6px;
+            }
+            input,
+            select {
+                width: 100%;
+                padding: 10px 14px;
+                border: 1.5px solid #d1d5db;
+                border-radius: 8px;
+                font-size: 0.95rem;
+                font-family: inherit;
+                background: #fafafa;
+            }
+            input:focus,
+            select:focus {
+                outline: none;
+                border-color: #1d4ed8;
+                background: white;
+            }
+
+            /* TIPE TOGGLE */
+            .tipe-row {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                margin-bottom: 16px;
+            }
+            .tipe-btn {
+                padding: 14px;
+                border: 2px solid #d1d5db;
+                border-radius: 10px;
+                background: white;
+                cursor: pointer;
+                text-align: center;
+                font-size: 0.9rem;
+                font-weight: 600;
+                color: #6b7280;
+                transition: all 0.15s;
+            }
+            .tipe-btn span {
+                display: block;
+                font-size: 1.6rem;
+                margin-bottom: 4px;
+            }
+            .tipe-btn.selected {
+                border-color: #1d4ed8;
+                background: #eff6ff;
+                color: #1d4ed8;
+            }
+
+            /* BADGE */
+            .badge {
+                display: inline-block;
+                padding: 3px 10px;
+                border-radius: 20px;
+                font-size: 0.75rem;
+                font-weight: 700;
+            }
+            .badge-mhs {
+                background: #dbeafe;
+                color: #1e40af;
+            }
+            .badge-umum {
+                background: #fef3c7;
+                color: #92400e;
+            }
+
+            /* BUTTON */
+            .btn {
+                width: 100%;
+                padding: 13px;
+                border: none;
+                border-radius: 8px;
+                font-size: 0.95rem;
+                font-weight: 700;
+                cursor: pointer;
+                margin-top: 4px;
+            }
+            .btn-blue {
+                background: #1d4ed8;
+                color: white;
+            }
+            .btn-green {
+                background: #059669;
+                color: white;
+            }
+            .btn-red {
+                background: #dc2626;
+                color: white;
+            }
+            .btn:hover {
+                opacity: 0.9;
+            }
+
+            /* TABLE */
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 0.88rem;
+            }
+            th {
+                background: #f9fafb;
+                padding: 10px 12px;
+                text-align: left;
+                font-size: 0.75rem;
+                font-weight: 700;
+                color: #9ca3af;
+                text-transform: uppercase;
+                border-bottom: 1px solid #e5e7eb;
+            }
+            td {
+                padding: 12px;
+                border-bottom: 1px solid #f3f4f6;
+                vertical-align: middle;
+            }
+            tr:last-child td {
+                border: none;
+            }
+            .no-data {
+                text-align: center;
+                color: #9ca3af;
+                padding: 40px !important;
+                font-size: 0.9rem;
+            }
+
+            /* STRUK */
+            .struk {
+                border: 1px dashed #d1d5db;
+                border-radius: 8px;
+                padding: 20px;
+                margin-top: 16px;
+                font-size: 0.9rem;
+                background: #fafafa;
+            }
+            .struk-title {
+                text-align: center;
+                font-weight: 700;
+                margin-bottom: 12px;
+                padding-bottom: 10px;
+                border-bottom: 1px dashed #d1d5db;
+            }
+            .struk-row {
+                display: flex;
+                justify-content: space-between;
+                padding: 5px 0;
+            }
+            .struk-row.total {
+                font-weight: 700;
+                font-size: 1rem;
+                border-top: 1px dashed #d1d5db;
+                margin-top: 8px;
+                padding-top: 10px;
+                color: #059669;
+            }
+            .struk-row span:first-child {
+                color: #6b7280;
+            }
+
+            /* TOAST */
+            #toast {
+                position: fixed;
+                bottom: 24px;
+                left: 50%;
+                transform: translateX(-50%) translateY(80px);
+                background: #1f2937;
+                color: white;
+                padding: 12px 24px;
+                border-radius: 8px;
+                font-size: 0.88rem;
+                font-weight: 600;
+                transition: transform 0.3s;
+                z-index: 999;
+                white-space: nowrap;
+            }
+            #toast.show {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            /* STATS */
+            .stats {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 12px;
+                margin-bottom: 20px;
+            }
+            .stat {
+                background: white;
+                border-radius: 10px;
+                padding: 16px;
+                text-align: center;
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+            }
+            .stat .num {
+                font-size: 1.8rem;
+                font-weight: 700;
+            }
+            .stat .lbl {
+                font-size: 0.75rem;
+                color: #9ca3af;
+                margin-top: 2px;
+            }
+            .stat.blue .num {
+                color: #1d4ed8;
+            }
+            .stat.green .num {
+                color: #059669;
+            }
+            .stat.amber .num {
+                color: #d97706;
+            }
+
+            /* INFO BOX */
+            .info-box {
+                background: #eff6ff;
+                border: 1px solid #bfdbfe;
+                border-radius: 8px;
+                padding: 12px 16px;
+                font-size: 0.85rem;
+                color: #1e40af;
+                margin-bottom: 16px;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div style="font-size: 1.8rem">🅿️</div>
+            <div>
+                <h1>Parkir Kampus</h1>
+                <p>Sistem Parkir Sederhana</p>
+            </div>
+        </header>
+
+        <nav>
+            <button class="tab active" onclick="goto('masuk')" id="t-masuk">
+                🚗 Masuk
+            </button>
+            <button class="tab" onclick="goto('keluar')" id="t-keluar">
+                🚪 Keluar
+            </button>
+            <button class="tab" onclick="goto('riwayat')" id="t-riwayat">
+                📋 Riwayat
+            </button>
+        </nav>
+
+        <main>
+            <!-- ===== MASUK ===== -->
+            <div class="page active" id="page-masuk">
+                <div class="stats">
+                    <div class="stat blue">
+                        <div class="num" id="s-parkir">0</div>
+                        <div class="lbl">Sedang Parkir</div>
+                    </div>
+                    <div class="stat green">
+                        <div class="num" id="s-mhs">0</div>
+                        <div class="lbl">Mahasiswa</div>
+                    </div>
+                    <div class="stat amber">
+                        <div class="num" id="s-umum">0</div>
+                        <div class="lbl">Umum</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Kendaraan Masuk</h2>
+
+                    <div class="field">
+                        <label>Tipe Pengunjung</label>
+                        <div class="tipe-row">
+                            <button
+                                class="tipe-btn"
+                                id="btn-mhs"
+                                onclick="pilihTipe('mahasiswa')"
+                            >
+                                <span>🎓</span> Mahasiswa<br /><small
+                                    style="font-weight: 400; color: #6b7280"
+                                    >Gratis</small
+                                >
+                            </button>
+                            <button
+                                class="tipe-btn"
+                                id="btn-umum"
+                                onclick="pilihTipe('umum')"
+                            >
+                                <span>👤</span> Umum<br /><small
+                                    style="font-weight: 400; color: #6b7280"
+                                    >Rp 2.000</small
+                                >
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Nomor Polisi</label>
+                        <input
+                            id="in-plat"
+                            type="text"
+                            placeholder="Contoh: B1234ABC"
+                            oninput="
+                                this.value = this.value.toUpperCase();
+                                cekPlat();
+                            "
+                        />
+                    </div>
+
+                    <div
+                        id="info-mahasiswa"
+                        style="
+                            display: none;
+                            margin-bottom: 16px;
+                            padding: 12px 14px;
+                            border-radius: 8px;
+                            font-size: 0.88rem;
+                            font-weight: 600;
+                        "
+                    ></div>
+
+                    <div class="field" id="field-nim" style="display: none">
+                        <label>NIM</label>
+                        <input id="in-nim" type="text" readonly />
+                    </div>
+
+                    <button class="btn btn-blue" onclick="masuk()">
+                        ✅ Catat Masuk
+                    </button>
+                </div>
+
+                <!-- Daftar parkir aktif -->
+                <div class="card">
+                    <h2>Sedang Parkir</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No. Polisi</th>
+                                <th>Nama</th>
+                                <th>Tipe</th>
+                                <th>Jam Masuk</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbl-aktif">
+                            <tr>
+                                <td class="no-data" colspan="4">
+                                    Belum ada kendaraan
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ===== KELUAR ===== -->
+            <div class="page" id="page-keluar">
+                <div class="card">
+                    <h2>Cari Kendaraan</h2>
+                    <div class="field">
+                        <label>Nomor Polisi</label>
+                        <input
+                            id="out-cari"
+                            type="text"
+                            placeholder="Masukkan nomor polisi..."
+                            oninput="this.value = this.value.toUpperCase()"
+                            onkeydown="if (event.key === 'Enter') cari();"
+                        />
+                    </div>
+                    <button class="btn btn-blue" onclick="cari()">
+                        🔍 Cari
+                    </button>
+                </div>
+
+                <div class="card" id="hasil-keluar" style="display: none">
+                    <h2>Detail Kendaraan</h2>
+
+                    <div class="struk" id="struk-keluar"></div>
+
+                    <button
+                        class="btn btn-green"
+                        style="margin-top: 16px"
+                        onclick="keluar()"
+                    >
+                        💳 Proses Keluar
+                    </button>
+                </div>
+
+                <!-- Semua parkir aktif bisa diklik -->
+                <div class="card">
+                    <h2>Pilih Kendaraan</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No. Polisi</th>
+                                <th>Nama</th>
+                                <th>Tipe</th>
+                                <th>Tagihan</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbl-keluar-list">
+                            <tr>
+                                <td class="no-data" colspan="5">
+                                    Tidak ada kendaraan parkir
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ===== RIWAYAT ===== -->
+            <div class="page" id="page-riwayat">
+                <div class="stats">
+                    <div class="stat blue">
+                        <div class="num" id="r-total">0</div>
+                        <div class="lbl">Total Transaksi</div>
+                    </div>
+                    <div class="stat green">
+                        <div
+                            class="num"
+                            id="r-pendapatan"
+                            style="font-size: 1.1rem"
+                        >
+                            Rp 0
+                        </div>
+                        <div class="lbl">Pendapatan</div>
+                    </div>
+                    <div class="stat amber">
+                        <div class="num" id="r-gratis">0</div>
+                        <div class="lbl">Gratis</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Riwayat Transaksi</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No. Polisi</th>
+                                <th>Nama</th>
+                                <th>Tipe</th>
+                                <th>Masuk</th>
+                                <th>Keluar</th>
+                                <th>Bayar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbl-riwayat">
+                            <tr>
+                                <td class="no-data" colspan="6">
+                                    Belum ada riwayat
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <div id="toast"></div>
+
+        <script>
+            // ── DATA ──────────────────────────────────────────────
+            let aktif = JSON.parse(localStorage.getItem("pk_aktif") || "[]");
+            let riwayat = JSON.parse(
+                localStorage.getItem("pk_riwayat") || "[]",
+            );
+
+            const TARIF = { mahasiswa: 0, umum: 2000 };
+
+            // ── DATA MAHASISWA ────────────────────────────────────
+            const DATA_MHS = [
+                { nim: "2021001001", nama: "Andi Pratama", plat: "B1234AND" },
+                { nim: "2021001002", nama: "Budi Santoso", plat: "D5678BUD" },
+                { nim: "2021001003", nama: "Citra Dewi", plat: "F9012CIT" },
+                { nim: "2021001004", nama: "Deni Kurniawan", plat: "H3456DEN" },
+                { nim: "2021001005", nama: "Eka Rahmawati", plat: "B7890EKA" },
+                { nim: "2021001006", nama: "Fajar Nugroho", plat: "D2345FAJ" },
+                { nim: "2021001007", nama: "Gita Puspita", plat: "F6789GIT" },
+                { nim: "2021001008", nama: "Hendra Wijaya", plat: "B0123HEN" },
+                { nim: "2021001009", nama: "Indah Lestari", plat: "D4567IND" },
+                { nim: "2021001010", nama: "Joko Susilo", plat: "H8901JOK" },
+                { nim: "2022002001", nama: "Kevin Alamsyah", plat: "B1111KEV" },
+                { nim: "2022002002", nama: "Linda Sari", plat: "D2222LIN" },
+                { nim: "2022002003", nama: "Miko Prasetyo", plat: "F3333MIK" },
+                { nim: "2022002004", nama: "Nadia Putri", plat: "B4444NAD" },
+                {
+                    nim: "2022002005",
+                    nama: "Oscar Firmansyah",
+                    plat: "H5555OSC",
+                },
+                { nim: "2025001001", nama: "Muhammad Faiz", plat: "KB1234MF" },
+            ];
+
+            let tipeSelected = "";
+            let kendaraanKeluar = null;
+
+            // ── SIMPAN ────────────────────────────────────────────
+            function simpan() {
+                localStorage.setItem("pk_aktif", JSON.stringify(aktif));
+                localStorage.setItem("pk_riwayat", JSON.stringify(riwayat));
+            }
+
+            // ── NAVIGASI ──────────────────────────────────────────
+            function goto(hal) {
+                document
+                    .querySelectorAll(".page")
+                    .forEach((p) => p.classList.remove("active"));
+                document
+                    .querySelectorAll(".tab")
+                    .forEach((t) => t.classList.remove("active"));
+                document.getElementById("page-" + hal).classList.add("active");
+                document.getElementById("t-" + hal).classList.add("active");
+
+                if (hal === "masuk") renderMasuk();
+                if (hal === "keluar") renderKeluar();
+                if (hal === "riwayat") renderRiwayat();
+            }
+
+            // ── TIPE ──────────────────────────────────────────────
+            function pilihTipe(t) {
+                tipeSelected = t;
+                document
+                    .getElementById("btn-mhs")
+                    .classList.toggle("selected", t === "mahasiswa");
+                document
+                    .getElementById("btn-umum")
+                    .classList.toggle("selected", t === "umum");
+            }
+
+            // ── CEK PLAT OTOMATIS ─────────────────────────────────
+            function cekPlat() {
+                const plat = document.getElementById("in-plat").value.trim();
+                const info = document.getElementById("info-mahasiswa");
+                const nim = document.getElementById("field-nim");
+
+                if (!plat) {
+                    info.style.display = "none";
+                    nim.style.display = "none";
+                    pilihTipe("");
+                    document.getElementById("in-nim").value = "";
+                    return;
+                }
+
+                const mhs = DATA_MHS.find((m) => m.plat === plat);
+
+                if (mhs) {
+                    pilihTipe("mahasiswa");
+                    document.getElementById("in-nim").value = mhs.nim;
+                    nim.style.display = "block";
+                    info.style.display = "block";
+                    info.style.background = "#d1fae5";
+                    info.style.color = "#065f46";
+                    info.style.border = "1px solid #6ee7b7";
+                    info.innerHTML =
+                        "🎓 Terdeteksi Mahasiswa — <strong>" +
+                        mhs.nama +
+                        "</strong> (" +
+                        mhs.nim +
+                        ")";
+                } else {
+                    pilihTipe("umum");
+                    document.getElementById("in-nim").value = "";
+                    nim.style.display = "none";
+                    info.style.display = "block";
+                    info.style.background = "#fef3c7";
+                    info.style.color = "#92400e";
+                    info.style.border = "1px solid #fcd34d";
+                    info.innerHTML =
+                        "👤 Plat tidak terdaftar — dimasukkan sebagai <strong>Umum (Rp 2.000)</strong>";
+                }
+            }
+
+            // ── FORMAT ────────────────────────────────────────────
+            function fmtWaktu(ts) {
+                return new Date(ts).toLocaleTimeString("id-ID", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                });
+            }
+            function fmtTgl(ts) {
+                return (
+                    new Date(ts).toLocaleDateString("id-ID", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                    }) +
+                    " " +
+                    fmtWaktu(ts)
+                );
+            }
+
+            // ── MASUK ─────────────────────────────────────────────
+            function masuk() {
+                const plat = document.getElementById("in-plat").value.trim();
+                const nim = document.getElementById("in-nim").value.trim();
+                const nama = nim
+                    ? DATA_MHS.find((m) => m.nim === nim)?.nama || ""
+                    : "";
+
+                if (!plat) return toast("Nomor polisi wajib diisi!");
+                if (!tipeSelected)
+                    return toast(
+                        "Tipe belum terdeteksi, ketik nomor polisi dulu!",
+                    );
+
+                if (aktif.find((k) => k.plat === plat))
+                    return toast(plat + " sudah terdaftar!");
+
+                aktif.push({
+                    plat,
+                    nama,
+                    nim,
+                    tipe: tipeSelected,
+                    masuk: Date.now(),
+                });
+                simpan();
+
+                toast("✅ " + plat + " berhasil dicatat");
+                document.getElementById("in-plat").value = "";
+                document.getElementById("in-nim").value = "";
+                document.getElementById("info-mahasiswa").style.display =
+                    "none";
+                document.getElementById("field-nim").style.display = "none";
+                tipeSelected = "";
+                document.getElementById("btn-mhs").classList.remove("selected");
+                document
+                    .getElementById("btn-umum")
+                    .classList.remove("selected");
+                renderMasuk();
+            }
+
+            function renderMasuk() {
+                document.getElementById("s-parkir").textContent = aktif.length;
+                document.getElementById("s-mhs").textContent = aktif.filter(
+                    (k) => k.tipe === "mahasiswa",
+                ).length;
+                document.getElementById("s-umum").textContent = aktif.filter(
+                    (k) => k.tipe === "umum",
+                ).length;
+
+                const tbody = document.getElementById("tbl-aktif");
+                if (!aktif.length) {
+                    tbody.innerHTML =
+                        '<tr><td class="no-data" colspan="4">Belum ada kendaraan</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = aktif
+                    .map(
+                        (k) => `
+      <tr>
+        <td><strong>${k.plat}</strong></td>
+        <td>${k.nama || "-"}</td>
+        <td><span class="badge ${k.tipe === "mahasiswa" ? "badge-mhs" : "badge-umum"}">${k.tipe === "mahasiswa" ? "Mahasiswa" : "Umum"}</span></td>
+        <td>${fmtWaktu(k.masuk)}</td>
+      </tr>`,
+                    )
+                    .join("");
+            }
+
+            // ── KELUAR ────────────────────────────────────────────
+            function cari() {
+                const q = document.getElementById("out-cari").value.trim();
+                if (!q) return toast("Masukkan nomor polisi!");
+                const k = aktif.find((x) => x.plat === q);
+                if (!k) return toast(q + " tidak ditemukan!");
+                tampilHasilKeluar(k);
+            }
+
+            function tampilHasilKeluar(k) {
+                kendaraanKeluar = k;
+                const biaya = TARIF[k.tipe];
+                document.getElementById("hasil-keluar").style.display = "block";
+                document.getElementById("struk-keluar").innerHTML = `
+      <div class="struk-title">🅿️ STRUK PARKIR</div>
+      <div class="struk-row"><span>No. Polisi</span><span>${k.plat}</span></div>
+      <div class="struk-row"><span>Nama</span><span>${k.nama || "-"}</span></div>
+      <div class="struk-row"><span>Tipe</span><span>${k.tipe === "mahasiswa" ? "🎓 Mahasiswa" : "👤 Umum"}</span></div>
+      <div class="struk-row"><span>Jam Masuk</span><span>${fmtTgl(k.masuk)}</span></div>
+      <div class="struk-row"><span>Jam Keluar</span><span>${fmtTgl(Date.now())}</span></div>
+      <div class="struk-row total"><span>Total Bayar</span><span>${biaya === 0 ? "GRATIS" : "Rp " + biaya.toLocaleString("id-ID")}</span></div>`;
+                document
+                    .getElementById("hasil-keluar")
+                    .scrollIntoView({ behavior: "smooth" });
+            }
+
+            function keluar() {
+                if (!kendaraanKeluar) return;
+                const k = kendaraanKeluar;
+                const biaya = TARIF[k.tipe];
+
+                riwayat.unshift({ ...k, keluar: Date.now(), biaya });
+                aktif = aktif.filter((x) => x.plat !== k.plat);
+                simpan();
+
+                toast(
+                    "✅ " +
+                        k.plat +
+                        " selesai. Bayar: " +
+                        (biaya === 0 ? "GRATIS" : "Rp " + biaya),
+                );
+                kendaraanKeluar = null;
+                document.getElementById("hasil-keluar").style.display = "none";
+                document.getElementById("out-cari").value = "";
+                renderKeluar();
+            }
+
+            function renderKeluar() {
+                const tbody = document.getElementById("tbl-keluar-list");
+                if (!aktif.length) {
+                    tbody.innerHTML =
+                        '<tr><td class="no-data" colspan="5">Tidak ada kendaraan parkir</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = aktif
+                    .map(
+                        (k) => `
+      <tr>
+        <td><strong>${k.plat}</strong></td>
+        <td>${k.nama || "-"}</td>
+        <td><span class="badge ${k.tipe === "mahasiswa" ? "badge-mhs" : "badge-umum"}">${k.tipe === "mahasiswa" ? "Mahasiswa" : "Umum"}</span></td>
+        <td>${TARIF[k.tipe] === 0 ? "Gratis" : "Rp " + TARIF[k.tipe]}</td>
+        <td><button onclick="pilihKeluar('${k.plat}')"
+              style="padding:5px 12px;border:none;background:#059669;color:white;border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:600;">
+              Keluar
+            </button></td>
+      </tr>`,
+                    )
+                    .join("");
+            }
+
+            function pilihKeluar(plat) {
+                const k = aktif.find((x) => x.plat === plat);
+                if (!k) return;
+                document.getElementById("out-cari").value = plat;
+                tampilHasilKeluar(k);
+            }
+
+            // ── RIWAYAT ───────────────────────────────────────────
+            function renderRiwayat() {
+                const total = riwayat.length;
+                const pendapatan = riwayat.reduce((s, r) => s + r.biaya, 0);
+                const gratis = riwayat.filter((r) => r.biaya === 0).length;
+
+                document.getElementById("r-total").textContent = total;
+                document.getElementById("r-pendapatan").textContent =
+                    "Rp " + pendapatan.toLocaleString("id-ID");
+                document.getElementById("r-gratis").textContent = gratis;
+
+                const tbody = document.getElementById("tbl-riwayat");
+                if (!riwayat.length) {
+                    tbody.innerHTML =
+                        '<tr><td class="no-data" colspan="6">Belum ada riwayat</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = riwayat
+                    .map(
+                        (r) => `
+      <tr>
+        <td><strong>${r.plat}</strong></td>
+        <td>${r.nama || "-"}</td>
+        <td><span class="badge ${r.tipe === "mahasiswa" ? "badge-mhs" : "badge-umum"}">${r.tipe === "mahasiswa" ? "Mahasiswa" : "Umum"}</span></td>
+        <td>${fmtTgl(r.masuk)}</td>
+        <td>${fmtTgl(r.keluar)}</td>
+        <td><strong>${r.biaya === 0 ? "🎓 Gratis" : "Rp " + r.biaya}</strong></td>
+      </tr>`,
+                    )
+                    .join("");
+            }
+
+            // ── TOAST ─────────────────────────────────────────────
+            function toast(msg) {
+                const el = document.getElementById("toast");
+                el.textContent = msg;
+                el.classList.add("show");
+                setTimeout(() => el.classList.remove("show"), 2800);
+            }
+
+            // ── INIT ──────────────────────────────────────────────
+            renderMasuk();
+        </script>
+    </body>
+</html>
