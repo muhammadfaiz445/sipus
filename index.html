@@ -314,6 +314,120 @@
                 color: #1e40af;
                 margin-bottom: 16px;
             }
+
+            /* DASHBOARD */
+            .dash-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                margin-bottom: 20px;
+            }
+            .dash-card {
+                background: white;
+                border-radius: 12px;
+                padding: 18px 20px;
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+            .dash-icon {
+                width: 48px;
+                height: 48px;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 22px;
+                flex-shrink: 0;
+            }
+            .dash-icon.blue {
+                background: #dbeafe;
+            }
+            .dash-icon.green {
+                background: #d1fae5;
+            }
+            .dash-icon.amber {
+                background: #fef3c7;
+            }
+            .dash-icon.purple {
+                background: #ede9fe;
+            }
+            .dash-info p {
+                font-size: 0.75rem;
+                color: #9ca3af;
+                margin-bottom: 2px;
+            }
+            .dash-info h3 {
+                font-size: 1.6rem;
+                font-weight: 700;
+            }
+            .dash-info h3.sm {
+                font-size: 1.1rem;
+            }
+
+            /* PROGRESS */
+            .prog-wrap {
+                margin-bottom: 14px;
+            }
+            .prog-label {
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.82rem;
+                font-weight: 600;
+                margin-bottom: 5px;
+            }
+            .prog-label span:last-child {
+                color: #9ca3af;
+            }
+            .prog-bar {
+                background: #e5e7eb;
+                border-radius: 8px;
+                height: 10px;
+                overflow: hidden;
+            }
+            .prog-fill {
+                height: 100%;
+                border-radius: 8px;
+                transition: width 0.5s ease;
+            }
+            .prog-fill.mhs {
+                background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+            }
+            .prog-fill.umum {
+                background: linear-gradient(90deg, #f59e0b, #d97706);
+            }
+
+            /* MINI BAR CHART */
+            .bar-chart {
+                display: flex;
+                align-items: flex-end;
+                gap: 4px;
+                height: 70px;
+                margin-top: 8px;
+            }
+            .bar-col {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 3px;
+                flex: 1;
+            }
+            .bar-col .bar {
+                width: 100%;
+                border-radius: 4px 4px 0 0;
+                background: #1d4ed8;
+                opacity: 0.75;
+                transition: height 0.4s;
+                min-height: 2px;
+            }
+            .bar-col .bar:hover {
+                opacity: 1;
+            }
+            .bar-col .lbl {
+                font-size: 0.6rem;
+                color: #9ca3af;
+            }
         </style>
     </head>
     <body>
@@ -326,7 +440,14 @@
         </header>
 
         <nav>
-            <button class="tab active" onclick="goto('masuk')" id="t-masuk">
+            <button
+                class="tab active"
+                onclick="goto('dashboard')"
+                id="t-dashboard"
+            >
+                📊 Dashboard
+            </button>
+            <button class="tab" onclick="goto('masuk')" id="t-masuk">
                 🚗 Masuk
             </button>
             <button class="tab" onclick="goto('keluar')" id="t-keluar">
@@ -338,8 +459,99 @@
         </nav>
 
         <main>
+            <!-- ===== DASHBOARD ===== -->
+            <div class="page active" id="page-dashboard">
+                <div class="dash-grid">
+                    <div class="dash-card">
+                        <div class="dash-icon blue">🅿️</div>
+                        <div class="dash-info">
+                            <p>Sedang Parkir</p>
+                            <h3 id="d-parkir">0</h3>
+                        </div>
+                    </div>
+                    <div class="dash-card">
+                        <div class="dash-icon green">🎓</div>
+                        <div class="dash-info">
+                            <p>Mahasiswa</p>
+                            <h3 id="d-mhs">0</h3>
+                        </div>
+                    </div>
+                    <div class="dash-card">
+                        <div class="dash-icon amber">👤</div>
+                        <div class="dash-info">
+                            <p>Umum</p>
+                            <h3 id="d-umum">0</h3>
+                        </div>
+                    </div>
+                    <div class="dash-card">
+                        <div class="dash-icon purple">💰</div>
+                        <div class="dash-info">
+                            <p>Pendapatan Hari Ini</p>
+                            <h3 class="sm" id="d-income">Rp 0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>📊 Komposisi Parkir</h2>
+                    <div class="prog-wrap">
+                        <div class="prog-label">
+                            <span>🎓 Mahasiswa</span
+                            ><span id="d-prog-mhs-txt">0</span>
+                        </div>
+                        <div class="prog-bar">
+                            <div
+                                class="prog-fill mhs"
+                                id="d-prog-mhs"
+                                style="width: 0%"
+                            ></div>
+                        </div>
+                    </div>
+                    <div class="prog-wrap">
+                        <div class="prog-label">
+                            <span>👤 Umum</span
+                            ><span id="d-prog-umum-txt">0</span>
+                        </div>
+                        <div class="prog-bar">
+                            <div
+                                class="prog-fill umum"
+                                id="d-prog-umum"
+                                style="width: 0%"
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>💵 Pendapatan per Jam (Hari Ini)</h2>
+                    <div class="bar-chart" id="d-chart"></div>
+                </div>
+
+                <div class="card">
+                    <h2>🕐 Aktivitas Terbaru</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No. Polisi</th>
+                                <th>Nama</th>
+                                <th>Tipe</th>
+                                <th>Status</th>
+                                <th>Waktu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="d-aktivitas">
+                            <tr>
+                                <td class="no-data" colspan="5">
+                                    Belum ada aktivitas
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
             <!-- ===== MASUK ===== -->
-            <div class="page active" id="page-masuk">
+            <div class="page" id="page-masuk">
                 <div class="stats">
                     <div class="stat blue">
                         <div class="num" id="s-parkir">0</div>
@@ -602,6 +814,7 @@
                 document.getElementById("page-" + hal).classList.add("active");
                 document.getElementById("t-" + hal).classList.add("active");
 
+                if (hal === "dashboard") renderDashboard();
                 if (hal === "masuk") renderMasuk();
                 if (hal === "keluar") renderKeluar();
                 if (hal === "riwayat") renderRiwayat();
@@ -866,8 +1079,106 @@
                 setTimeout(() => el.classList.remove("show"), 2800);
             }
 
+            // ── DASHBOARD ─────────────────────────────────────────
+            function renderDashboard() {
+                const jmlParkir = aktif.length;
+                const jmlMhs = aktif.filter(
+                    (k) => k.tipe === "mahasiswa",
+                ).length;
+                const jmlUmum = aktif.filter((k) => k.tipe === "umum").length;
+
+                const today = riwayat.filter((r) => isToday(r.keluar));
+                const income = today.reduce((s, r) => s + r.biaya, 0);
+
+                document.getElementById("d-parkir").textContent = jmlParkir;
+                document.getElementById("d-mhs").textContent = jmlMhs;
+                document.getElementById("d-umum").textContent = jmlUmum;
+                document.getElementById("d-income").textContent =
+                    "Rp " + income.toLocaleString("id-ID");
+
+                // Progress bars
+                const total = jmlParkir || 1;
+                document.getElementById("d-prog-mhs").style.width =
+                    Math.round((jmlMhs / total) * 100) + "%";
+                document.getElementById("d-prog-umum").style.width =
+                    Math.round((jmlUmum / total) * 100) + "%";
+                document.getElementById("d-prog-mhs-txt").textContent =
+                    jmlMhs + " kendaraan";
+                document.getElementById("d-prog-umum-txt").textContent =
+                    jmlUmum + " kendaraan";
+
+                // Hourly chart
+                const hours = Array(24).fill(0);
+                today.forEach((r) => {
+                    const h = new Date(r.keluar).getHours();
+                    hours[h] += r.biaya;
+                });
+                const maxVal = Math.max(...hours, 1);
+                const nowH = new Date().getHours();
+                document.getElementById("d-chart").innerHTML = hours
+                    .map(
+                        (v, i) =>
+                            `<div class="bar-col" title="${i}:00 — Rp ${v.toLocaleString("id-ID")}">
+                        <div class="bar" style="height:${Math.round((v / maxVal) * 60)}px;background:${i === nowH ? "#059669" : "#1d4ed8"};"></div>
+                        <span class="lbl">${i}</span>
+                    </div>`,
+                    )
+                    .join("");
+
+                // Aktivitas terbaru (gabung aktif + keluar hari ini, max 8)
+                const aktivitas = [
+                    ...aktif.map((k) => ({
+                        plat: k.plat,
+                        nama: k.nama || "-",
+                        tipe: k.tipe,
+                        status: "parkir",
+                        waktu: k.masuk,
+                    })),
+                    ...riwayat
+                        .filter((r) => isToday(r.keluar))
+                        .map((r) => ({
+                            plat: r.plat,
+                            nama: r.nama || "-",
+                            tipe: r.tipe,
+                            status: "keluar",
+                            waktu: r.keluar,
+                        })),
+                ]
+                    .sort((a, b) => b.waktu - a.waktu)
+                    .slice(0, 8);
+
+                const tbody = document.getElementById("d-aktivitas");
+                if (!aktivitas.length) {
+                    tbody.innerHTML =
+                        '<tr><td class="no-data" colspan="5">Belum ada aktivitas</td></tr>';
+                } else {
+                    tbody.innerHTML = aktivitas
+                        .map(
+                            (a) => `
+                        <tr>
+                            <td><strong>${a.plat}</strong></td>
+                            <td>${a.nama}</td>
+                            <td><span class="badge ${a.tipe === "mahasiswa" ? "badge-mhs" : "badge-umum"}">${a.tipe === "mahasiswa" ? "Mahasiswa" : "Umum"}</span></td>
+                            <td><span style="font-size:.78rem;font-weight:700;color:${a.status === "parkir" ? "#1d4ed8" : "#059669"}">${a.status === "parkir" ? "🔵 Parkir" : "🟢 Keluar"}</span></td>
+                            <td>${fmtWaktu(a.waktu)}</td>
+                        </tr>`,
+                        )
+                        .join("");
+                }
+            }
+
+            function isToday(ts) {
+                const d = new Date(ts),
+                    t = new Date();
+                return (
+                    d.getDate() === t.getDate() &&
+                    d.getMonth() === t.getMonth() &&
+                    d.getFullYear() === t.getFullYear()
+                );
+            }
+
             // ── INIT ──────────────────────────────────────────────
-            renderMasuk();
+            renderDashboard();
         </script>
     </body>
 </html>
