@@ -34,31 +34,50 @@
                 margin-top: 2px;
             }
 
-            nav {
-                background: white;
-                border-bottom: 2px solid #e5e7eb;
+            .layout {
                 display: flex;
+                min-height: calc(100vh - 58px);
+            }
+
+            /* SIDEBAR */
+            nav {
+                width: 210px;
+                flex-shrink: 0;
+                background: #1d4ed8;
+                display: flex;
+                flex-direction: column;
+                padding: 20px 12px;
+                gap: 4px;
             }
             .tab {
-                padding: 14px 28px;
+                padding: 12px 16px;
                 border: none;
-                background: none;
+                background: rgba(255, 255, 255, 0.08);
+                border-radius: 10px;
                 cursor: pointer;
-                font-size: 0.9rem;
+                font-size: 0.88rem;
                 font-weight: 600;
-                color: #6b7280;
-                border-bottom: 3px solid transparent;
-                margin-bottom: -2px;
+                color: rgba(255, 255, 255, 0.75);
+                text-align: left;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                transition: all 0.15s;
+            }
+            .tab:hover {
+                background: rgba(255, 255, 255, 0.18);
+                color: white;
             }
             .tab.active {
+                background: white;
                 color: #1d4ed8;
-                border-bottom-color: #1d4ed8;
             }
 
             main {
-                max-width: 700px;
-                margin: 32px auto;
-                padding: 0 16px;
+                flex: 1;
+                padding: 28px 24px;
+                max-width: 760px;
+                overflow-y: auto;
             }
 
             .page {
@@ -439,325 +458,328 @@
             </div>
         </header>
 
-        <nav>
-            <button
-                class="tab active"
-                onclick="goto('dashboard')"
-                id="t-dashboard"
-            >
-                📊 Dashboard
-            </button>
-            <button class="tab" onclick="goto('masuk')" id="t-masuk">
-                🚗 Masuk
-            </button>
-            <button class="tab" onclick="goto('keluar')" id="t-keluar">
-                🚪 Keluar
-            </button>
-            <button class="tab" onclick="goto('riwayat')" id="t-riwayat">
-                📋 Riwayat
-            </button>
-        </nav>
+        <div class="layout">
+            <nav>
+                <button
+                    class="tab active"
+                    onclick="goto('dashboard')"
+                    id="t-dashboard"
+                >
+                    📊 Dashboard
+                </button>
+                <button class="tab" onclick="goto('masuk')" id="t-masuk">
+                    🚗 Masuk
+                </button>
+                <button class="tab" onclick="goto('keluar')" id="t-keluar">
+                    🚪 Keluar
+                </button>
+                <button class="tab" onclick="goto('riwayat')" id="t-riwayat">
+                    📋 Riwayat
+                </button>
+            </nav>
 
-        <main>
-            <!-- ===== DASHBOARD ===== -->
-            <div class="page active" id="page-dashboard">
-                <div class="dash-grid">
-                    <div class="dash-card">
-                        <div class="dash-icon blue">🅿️</div>
-                        <div class="dash-info">
-                            <p>Sedang Parkir</p>
-                            <h3 id="d-parkir">0</h3>
+            <main>
+                <!-- ===== DASHBOARD ===== -->
+                <div class="page active" id="page-dashboard">
+                    <div class="dash-grid">
+                        <div class="dash-card">
+                            <div class="dash-icon blue">🅿️</div>
+                            <div class="dash-info">
+                                <p>Sedang Parkir</p>
+                                <h3 id="d-parkir">0</h3>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-icon green">🎓</div>
+                            <div class="dash-info">
+                                <p>Mahasiswa</p>
+                                <h3 id="d-mhs">0</h3>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-icon amber">👤</div>
+                            <div class="dash-info">
+                                <p>Umum</p>
+                                <h3 id="d-umum">0</h3>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="dash-icon purple">💰</div>
+                            <div class="dash-info">
+                                <p>Pendapatan Hari Ini</p>
+                                <h3 class="sm" id="d-income">Rp 0</h3>
+                            </div>
                         </div>
                     </div>
-                    <div class="dash-card">
-                        <div class="dash-icon green">🎓</div>
-                        <div class="dash-info">
-                            <p>Mahasiswa</p>
-                            <h3 id="d-mhs">0</h3>
+
+                    <div class="card">
+                        <h2>📊 Komposisi Parkir</h2>
+                        <div class="prog-wrap">
+                            <div class="prog-label">
+                                <span>🎓 Mahasiswa</span
+                                ><span id="d-prog-mhs-txt">0</span>
+                            </div>
+                            <div class="prog-bar">
+                                <div
+                                    class="prog-fill mhs"
+                                    id="d-prog-mhs"
+                                    style="width: 0%"
+                                ></div>
+                            </div>
+                        </div>
+                        <div class="prog-wrap">
+                            <div class="prog-label">
+                                <span>👤 Umum</span
+                                ><span id="d-prog-umum-txt">0</span>
+                            </div>
+                            <div class="prog-bar">
+                                <div
+                                    class="prog-fill umum"
+                                    id="d-prog-umum"
+                                    style="width: 0%"
+                                ></div>
+                            </div>
                         </div>
                     </div>
-                    <div class="dash-card">
-                        <div class="dash-icon amber">👤</div>
-                        <div class="dash-info">
-                            <p>Umum</p>
-                            <h3 id="d-umum">0</h3>
-                        </div>
+
+                    <div class="card">
+                        <h2>💵 Pendapatan per Jam (Hari Ini)</h2>
+                        <div class="bar-chart" id="d-chart"></div>
                     </div>
-                    <div class="dash-card">
-                        <div class="dash-icon purple">💰</div>
-                        <div class="dash-info">
-                            <p>Pendapatan Hari Ini</p>
-                            <h3 class="sm" id="d-income">Rp 0</h3>
-                        </div>
+
+                    <div class="card">
+                        <h2>🕐 Aktivitas Terbaru</h2>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No. Polisi</th>
+                                    <th>Nama</th>
+                                    <th>Tipe</th>
+                                    <th>Status</th>
+                                    <th>Waktu</th>
+                                </tr>
+                            </thead>
+                            <tbody id="d-aktivitas">
+                                <tr>
+                                    <td class="no-data" colspan="5">
+                                        Belum ada aktivitas
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
-                <div class="card">
-                    <h2>📊 Komposisi Parkir</h2>
-                    <div class="prog-wrap">
-                        <div class="prog-label">
-                            <span>🎓 Mahasiswa</span
-                            ><span id="d-prog-mhs-txt">0</span>
+                <!-- ===== MASUK ===== -->
+                <div class="page" id="page-masuk">
+                    <div class="stats">
+                        <div class="stat blue">
+                            <div class="num" id="s-parkir">0</div>
+                            <div class="lbl">Sedang Parkir</div>
                         </div>
-                        <div class="prog-bar">
-                            <div
-                                class="prog-fill mhs"
-                                id="d-prog-mhs"
-                                style="width: 0%"
-                            ></div>
+                        <div class="stat green">
+                            <div class="num" id="s-mhs">0</div>
+                            <div class="lbl">Mahasiswa</div>
                         </div>
-                    </div>
-                    <div class="prog-wrap">
-                        <div class="prog-label">
-                            <span>👤 Umum</span
-                            ><span id="d-prog-umum-txt">0</span>
-                        </div>
-                        <div class="prog-bar">
-                            <div
-                                class="prog-fill umum"
-                                id="d-prog-umum"
-                                style="width: 0%"
-                            ></div>
+                        <div class="stat amber">
+                            <div class="num" id="s-umum">0</div>
+                            <div class="lbl">Umum</div>
                         </div>
                     </div>
-                </div>
 
-                <div class="card">
-                    <h2>💵 Pendapatan per Jam (Hari Ini)</h2>
-                    <div class="bar-chart" id="d-chart"></div>
-                </div>
+                    <div class="card">
+                        <h2>Kendaraan Masuk</h2>
 
-                <div class="card">
-                    <h2>🕐 Aktivitas Terbaru</h2>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>No. Polisi</th>
-                                <th>Nama</th>
-                                <th>Tipe</th>
-                                <th>Status</th>
-                                <th>Waktu</th>
-                            </tr>
-                        </thead>
-                        <tbody id="d-aktivitas">
-                            <tr>
-                                <td class="no-data" colspan="5">
-                                    Belum ada aktivitas
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- ===== MASUK ===== -->
-            <div class="page" id="page-masuk">
-                <div class="stats">
-                    <div class="stat blue">
-                        <div class="num" id="s-parkir">0</div>
-                        <div class="lbl">Sedang Parkir</div>
-                    </div>
-                    <div class="stat green">
-                        <div class="num" id="s-mhs">0</div>
-                        <div class="lbl">Mahasiswa</div>
-                    </div>
-                    <div class="stat amber">
-                        <div class="num" id="s-umum">0</div>
-                        <div class="lbl">Umum</div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h2>Kendaraan Masuk</h2>
-
-                    <div class="field">
-                        <label>Tipe Pengunjung</label>
-                        <div class="tipe-row">
-                            <button
-                                class="tipe-btn"
-                                id="btn-mhs"
-                                onclick="pilihTipe('mahasiswa')"
-                            >
-                                <span>🎓</span> Mahasiswa<br /><small
-                                    style="font-weight: 400; color: #6b7280"
-                                    >Gratis</small
+                        <div class="field">
+                            <label>Tipe Pengunjung</label>
+                            <div class="tipe-row">
+                                <button
+                                    class="tipe-btn"
+                                    id="btn-mhs"
+                                    onclick="pilihTipe('mahasiswa')"
                                 >
-                            </button>
-                            <button
-                                class="tipe-btn"
-                                id="btn-umum"
-                                onclick="pilihTipe('umum')"
-                            >
-                                <span>👤</span> Umum<br /><small
-                                    style="font-weight: 400; color: #6b7280"
-                                    >Rp 2.000</small
+                                    <span>🎓</span> Mahasiswa<br /><small
+                                        style="font-weight: 400; color: #6b7280"
+                                        >Gratis</small
+                                    >
+                                </button>
+                                <button
+                                    class="tipe-btn"
+                                    id="btn-umum"
+                                    onclick="pilihTipe('umum')"
                                 >
-                            </button>
+                                    <span>👤</span> Umum<br /><small
+                                        style="font-weight: 400; color: #6b7280"
+                                        >Rp 2.000</small
+                                    >
+                                </button>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="field">
-                        <label>Nomor Polisi</label>
-                        <input
-                            id="in-plat"
-                            type="text"
-                            placeholder="Contoh: B1234ABC"
-                            oninput="
-                                this.value = this.value.toUpperCase();
-                                cekPlat();
-                            "
-                        />
-                    </div>
+                        <div class="field">
+                            <label>Nomor Polisi</label>
+                            <input
+                                id="in-plat"
+                                type="text"
+                                placeholder="Contoh: B1234ABC"
+                                oninput="
+                                    this.value = this.value.toUpperCase();
+                                    cekPlat();
+                                "
+                            />
+                        </div>
 
-                    <div
-                        id="info-mahasiswa"
-                        style="
-                            display: none;
-                            margin-bottom: 16px;
-                            padding: 12px 14px;
-                            border-radius: 8px;
-                            font-size: 0.88rem;
-                            font-weight: 600;
-                        "
-                    ></div>
-
-                    <div class="field" id="field-nim" style="display: none">
-                        <label>NIM</label>
-                        <input id="in-nim" type="text" readonly />
-                    </div>
-
-                    <button class="btn btn-blue" onclick="masuk()">
-                        ✅ Catat Masuk
-                    </button>
-                </div>
-
-                <!-- Daftar parkir aktif -->
-                <div class="card">
-                    <h2>Sedang Parkir</h2>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>No. Polisi</th>
-                                <th>Nama</th>
-                                <th>Tipe</th>
-                                <th>Jam Masuk</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tbl-aktif">
-                            <tr>
-                                <td class="no-data" colspan="4">
-                                    Belum ada kendaraan
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- ===== KELUAR ===== -->
-            <div class="page" id="page-keluar">
-                <div class="card">
-                    <h2>Cari Kendaraan</h2>
-                    <div class="field">
-                        <label>Nomor Polisi</label>
-                        <input
-                            id="out-cari"
-                            type="text"
-                            placeholder="Masukkan nomor polisi..."
-                            oninput="this.value = this.value.toUpperCase()"
-                            onkeydown="if (event.key === 'Enter') cari();"
-                        />
-                    </div>
-                    <button class="btn btn-blue" onclick="cari()">
-                        🔍 Cari
-                    </button>
-                </div>
-
-                <div class="card" id="hasil-keluar" style="display: none">
-                    <h2>Detail Kendaraan</h2>
-
-                    <div class="struk" id="struk-keluar"></div>
-
-                    <button
-                        class="btn btn-green"
-                        style="margin-top: 16px"
-                        onclick="keluar()"
-                    >
-                        💳 Proses Keluar
-                    </button>
-                </div>
-
-                <!-- Semua parkir aktif bisa diklik -->
-                <div class="card">
-                    <h2>Pilih Kendaraan</h2>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>No. Polisi</th>
-                                <th>Nama</th>
-                                <th>Tipe</th>
-                                <th>Tagihan</th>
-                                <th></th>
-                            </tr>
-                        </thead>
-                        <tbody id="tbl-keluar-list">
-                            <tr>
-                                <td class="no-data" colspan="5">
-                                    Tidak ada kendaraan parkir
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- ===== RIWAYAT ===== -->
-            <div class="page" id="page-riwayat">
-                <div class="stats">
-                    <div class="stat blue">
-                        <div class="num" id="r-total">0</div>
-                        <div class="lbl">Total Transaksi</div>
-                    </div>
-                    <div class="stat green">
                         <div
-                            class="num"
-                            id="r-pendapatan"
-                            style="font-size: 1.1rem"
-                        >
-                            Rp 0
+                            id="info-mahasiswa"
+                            style="
+                                display: none;
+                                margin-bottom: 16px;
+                                padding: 12px 14px;
+                                border-radius: 8px;
+                                font-size: 0.88rem;
+                                font-weight: 600;
+                            "
+                        ></div>
+
+                        <div class="field" id="field-nim" style="display: none">
+                            <label>NIM</label>
+                            <input id="in-nim" type="text" readonly />
                         </div>
-                        <div class="lbl">Pendapatan</div>
+
+                        <button class="btn btn-blue" onclick="masuk()">
+                            ✅ Catat Masuk
+                        </button>
                     </div>
-                    <div class="stat amber">
-                        <div class="num" id="r-gratis">0</div>
-                        <div class="lbl">Gratis</div>
+
+                    <!-- Daftar parkir aktif -->
+                    <div class="card">
+                        <h2>Sedang Parkir</h2>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No. Polisi</th>
+                                    <th>Nama</th>
+                                    <th>Tipe</th>
+                                    <th>Jam Masuk</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbl-aktif">
+                                <tr>
+                                    <td class="no-data" colspan="4">
+                                        Belum ada kendaraan
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
-                <div class="card">
-                    <h2>Riwayat Transaksi</h2>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>No. Polisi</th>
-                                <th>Nama</th>
-                                <th>Tipe</th>
-                                <th>Masuk</th>
-                                <th>Keluar</th>
-                                <th>Bayar</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tbl-riwayat">
-                            <tr>
-                                <td class="no-data" colspan="6">
-                                    Belum ada riwayat
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <!-- ===== KELUAR ===== -->
+                <div class="page" id="page-keluar">
+                    <div class="card">
+                        <h2>Cari Kendaraan</h2>
+                        <div class="field">
+                            <label>Nomor Polisi</label>
+                            <input
+                                id="out-cari"
+                                type="text"
+                                placeholder="Masukkan nomor polisi..."
+                                oninput="this.value = this.value.toUpperCase()"
+                                onkeydown="if (event.key === 'Enter') cari();"
+                            />
+                        </div>
+                        <button class="btn btn-blue" onclick="cari()">
+                            🔍 Cari
+                        </button>
+                    </div>
+
+                    <div class="card" id="hasil-keluar" style="display: none">
+                        <h2>Detail Kendaraan</h2>
+
+                        <div class="struk" id="struk-keluar"></div>
+
+                        <button
+                            class="btn btn-green"
+                            style="margin-top: 16px"
+                            onclick="keluar()"
+                        >
+                            💳 Proses Keluar
+                        </button>
+                    </div>
+
+                    <!-- Semua parkir aktif bisa diklik -->
+                    <div class="card">
+                        <h2>Pilih Kendaraan</h2>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No. Polisi</th>
+                                    <th>Nama</th>
+                                    <th>Tipe</th>
+                                    <th>Tagihan</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbl-keluar-list">
+                                <tr>
+                                    <td class="no-data" colspan="5">
+                                        Tidak ada kendaraan parkir
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            </div>
-        </main>
+
+                <!-- ===== RIWAYAT ===== -->
+                <div class="page" id="page-riwayat">
+                    <div class="stats">
+                        <div class="stat blue">
+                            <div class="num" id="r-total">0</div>
+                            <div class="lbl">Total Transaksi</div>
+                        </div>
+                        <div class="stat green">
+                            <div
+                                class="num"
+                                id="r-pendapatan"
+                                style="font-size: 1.1rem"
+                            >
+                                Rp 0
+                            </div>
+                            <div class="lbl">Pendapatan</div>
+                        </div>
+                        <div class="stat amber">
+                            <div class="num" id="r-gratis">0</div>
+                            <div class="lbl">Gratis</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Riwayat Transaksi</h2>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No. Polisi</th>
+                                    <th>Nama</th>
+                                    <th>Tipe</th>
+                                    <th>Masuk</th>
+                                    <th>Keluar</th>
+                                    <th>Bayar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbl-riwayat">
+                                <tr>
+                                    <td class="no-data" colspan="6">
+                                        Belum ada riwayat
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <!-- end .layout -->
 
         <div id="toast"></div>
 
